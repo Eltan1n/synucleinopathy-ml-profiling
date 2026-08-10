@@ -28,11 +28,16 @@ The project is structured into three main computational steps, executed via Pyth
    * Optimized model parameters using `RandomizedSearchCV` against a macro-F1 scoring metric to ensure balanced representation across the ambiguous `CONTROL` and `OLIGOMER` boundary.
 
 ## 📊 Key Biological Insights
-* **Phenotypic Distinctness:** The model highly accurately identifies the `3xSNCA` condition (F1-Score: ~0.85), corroborating the stable and distinct phenotypic shift caused by genetic overexpression.
+* **Phenotypic Distinctness:** The model highly accurately identifies the `3xSNCA` condition (F1-Score: ~0.84), corroborating the stable and distinct phenotypic shift caused by genetic overexpression.
 * **Treatment Overlap:** As expected biologically, the `OLIGOMER` acute treatment shows more heterogeneity and overlaps with the `CONTROL` state.
 * **Batch Effect Detection:** The Plate-CV strategy successfully isolated a significant domain shift in Plate 1, highlighting the necessity of rigorous validation in automated high-throughput imaging pipelines.
-* **Feature Importance:** Top drivers of the model's decision-making included nuclear structure and specific organelle intensity markers (see attached plots).
-
+* **Primary Disease Signatures (Feature Importance):** The model's decision-making was driven by biologically highly relevant markers (see `rf_tuned_feature_importance_top20.png`):
+  * **Nuclear Stress (`Intensity Nucleus HOECHST`):** The top predictive feature, indicating nuclear morphological changes and chromatin remodeling characteristic of neurodegenerative stress.
+  * **Membrane Integrity (`Sytox Green`):** Highlights early stages of membrane permeability and cellular distress before cell death.
+  * **Protein Aggregation (`Relative Spot Intensity`):** Direct quantification of localized pathogenic clusters (alpha-synuclein accumulations).
+  * **Lysosomal Burden (`Lyso texture`):** Reflects the overactivation of the autophagy-lysosomal pathway as the cell attempts to degrade misfolded protein aggregates.
+ 
+  
 ## 🚀 Future Directions
 * **Spatial Modeling:** Transitioning from single-cell tabular data to modeling spatial relationships and cell-cell interactions within 3D organoid architectures.
 * **Covariate Correction:** Integrating batch-correction algorithms (e.g., Harmony, ComBat) directly into the feature space to mitigate plate-level illumination and staining variances.
